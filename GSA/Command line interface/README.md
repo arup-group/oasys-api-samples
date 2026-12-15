@@ -1,5 +1,16 @@
-Sample of GSA command line interface
-to use command line interface
-1. create a *.gwc file, a sample gwc file is in this folder for reference
-2. to run the gwc file on command line, type 'gsa.exe SampleCmdFile.gwc'
-3. full gsa.exe and SampleCmdFile.gwc file path should be used if they are not in the current folder
+# GSA command line interface sample
+
+The supplied `SampleCmdFile.gwc` opens `C:\Views.gwb`, so first copy the
+included `Views.gwb` to that location or edit the path in the command file.
+Use a copy: the sample deletes results and saves the model. It also writes
+`C:\Views.csv` and `C:\Views.gwa` and requests printing and view exports.
+
+Run the GWC file with GSA, using full paths if the files are not in the current
+directory, for example:
+
+```powershell
+& "C:\Program Files\Oasys\GSA 10.3\GSA.exe" "C:\path\to\SampleCmdFile.gwc"
+```
+
+GSA writes a log beside the GWC file. The sample has not yet been verified to
+complete with GSA 10.3.

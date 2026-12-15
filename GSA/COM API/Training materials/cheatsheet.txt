@@ -1,4 +1,5 @@
 ' excel
+        Dim workingDirectory As String = CreateWorkingDirectory()
         Dim excel As New Microsoft.Office.Interop.Excel.Application
 
         Dim wb As Workbook = excel.Workbooks.Add()
@@ -23,7 +24,9 @@
             End If
         Next
 
-        wb.SaveAs("c:\GSA_training\primes.xlsx")
+        Dim outputPath As String = System.IO.Path.Combine(workingDirectory, "primes.xlsx")
+        wb.SaveAs(outputPath)
+        Console.WriteLine("Saved workbook: " & outputPath)
         excel.Quit()
 
         excel = Nothing
@@ -31,16 +34,24 @@
 
 
 ' core functions
-        Dim gsaObj As New gsa_8_7.ComAuto
+        Dim workingDirectory As String = CreateWorkingDirectory()
+        Dim modelPath As String = CopyModel("Env.gwb", workingDirectory)
+        Dim gsaObj As New Interop.Gsa_10_3.ComAuto
 
-        gsaObj.Open("c:\GSA_training\Env.gwb")
+        If gsaObj.Open(modelPath) <> 0 Then
+            Throw New InvalidOperationException("Failed to open model: " & modelPath)
+        End If
 
         gsaObj.Delete("RESULTS_AND_CASES")
 
         'LOAD_BEAM_POINT.2 | name | list | case | axis | proj | dir | pos |  value
         gsaObj.GwaCommand("LOAD_BEAM_POINT.2,load added by COM,2,4,GLOBAL,NO,Z,-.25,-12")
         gsaObj.Analyse()
-        gsaObj.SaveAs("c:\GSA_training\Env_loaded.gwb")
+        Dim outputPath As String = System.IO.Path.Combine(workingDirectory, "Env_loaded.gwb")
+        If gsaObj.SaveAs(outputPath) <> 0 Then
+            Throw New InvalidOperationException("Failed to save model: " & outputPath)
+        End If
+        Console.WriteLine("Saved model: " & outputPath)
         gsaObj.Close()
 
         gsaObj = Nothing
@@ -48,11 +59,15 @@
 '-------------------------------
 
 ' GwaCommand
+       Dim ret As Integer
+       Dim gwaRecord As String
+       Dim elRef As Integer
+
         ' element 1
         elRef = 1 ' could be HIGHEST + 1 too
         gwaRecord = "EL," & elRef & ",,NO_RGB,BEAM,1,1," & n1 & "," & n2
         ret = gsa.GwaCommand(gwaRecord)
-        If 0 = ret Then
+        If 0 <> ret Then
             Console.WriteLine("Created element {0}", elRef)
         Else
             Console.WriteLine("Failed to create element {0}", elRef)
@@ -62,7 +77,7 @@
         elRef += 1
         gwaRecord = String.Format("EL,{0},,NO_RGB,BEAM,1,1, {1},{2}", elRef, n2, n3)
         ret = gsa.GwaCommand(gwaRecord)
-        If 0 = ret Then
+        If 0 <> ret Then
             Console.WriteLine("Created element {0}", elRef)
         Else
             Console.WriteLine("Failed to create element {0}", elRef)
@@ -72,7 +87,7 @@
         elRef += 1
         gwaRecord = String.Format("EL,{0},,NO_RGB,BEAM,1,1, {1},{2}", elRef, n3, n4)
         ret = gsa.GwaCommand(gwaRecord)
-        If 0 = ret Then
+        If 0 <> ret Then
             Console.WriteLine("Created element {0}", elRef)
         Else
             Console.WriteLine("Failed to create element {0}", elRef)
@@ -95,9 +110,9 @@
 
 'Function CreateBeam(ByVal index As Integer, ByVal prop As Integer, ByVal topo0 As Integer,
 '                    ByVal topo1 As Integer, ByRef gsaObject As ComAuto) As Boolean
-'    Dim gwaRecord As String = String.Format("EL,{0},,NO_RGB,BEAM,{1},1, {2},{2}", index, prop, topo0, topo1)
+'    Dim gwaRecord As String = String.Format("EL,{0},,NO_RGB,BEAM,{1},1, {2},{3}", index, prop, topo0, topo1)
 '    Dim ret As Integer = gsaObject.GwaCommand(gwaRecord)
-'    If 0 = ret Then
+'    If 0 <> ret Then
 '        Return True
 '    Else
 '        Return False
@@ -105,7 +120,10 @@
 'End Function
 '------------------------------
 ' lists
-        ret = gsa.EntitiesInList("XY1", GsaEntity.NODE, ents)
+        Dim ret As Integer = gsa.EntitiesInList("XY1", GsaEntity.NODE, ents)
+        If ret <> 0 Then
+            Throw New InvalidOperationException("EntitiesInList failed for XY1: " & ret)
+        End If
 
 '------------------------
 ' output

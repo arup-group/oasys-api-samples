@@ -9,3 +9,17 @@ The hands-on sessions run as follows. After each topic in the API is introduced 
 For the benefit of the audiences that are not in the classroom course, the solution to these hands-on sessions are including in the "cheatsheet.txt" file.
 
 The final hands-on session is to size a truss for axial forces. This exercise brings together everything that has been covered during the day.
+
+The GSA exercises reference the GSA 10.3 COM interop assembly at
+`C:\Program Files\Oasys\GSA 10.3\Interop.Gsa_10_3.dll`. Install and register
+GSA 10.3, or update the project references if it is installed elsewhere.
+The GSA COM training projects build for x64 in both Debug and Release.
+Projects that use bundled models copy them from `Hands-on and models\models`
+to their build output. Each run creates a separate directory under
+`%TEMP%\GSA-API-Training`, prints its location, and works on copies of the
+models. Output files are saved there rather than overwriting the bundled
+models; remove these temporary directories when no longer needed.
+
+The projects are starting points: add the relevant code from the cheatsheet as
+directed by the exercise rather than expecting complete programs. The Excel and
+core-functions snippets each create their own working directory.
