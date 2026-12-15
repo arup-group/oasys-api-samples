@@ -14,11 +14,13 @@ Module Module1
                 Throw New InvalidOperationException("Failed to open model: " & modelPath)
             End If
 
-            Dim ret As Integer
-
-            Dim ents() As Integer ' array to store node numbers in the list
+            Dim ents() As Integer = Nothing ' array to store node numbers in the list
 
             'add code here
+
+            If ents Is Nothing Then
+                Throw New InvalidOperationException("Complete the EntitiesInList exercise before running this sample.")
+            End If
 
             ' loop over the contents of the list
             For Each ent In ents

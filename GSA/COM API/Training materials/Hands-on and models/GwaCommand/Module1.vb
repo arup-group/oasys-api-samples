@@ -22,11 +22,6 @@ Module Module1
             ' EL.2 | num | name | colour | type | prop | group | topo() | orient_node | orient_angle |
             ' is_rls { | rls { | k } } is_offset { | ox | oy | oz } | dummy
 
-            Dim ret As Integer ' to store the return code
-            Dim gwaRecord As String ' to construct the GWA string
-            Dim elRef As Integer ' to store element number
-
-
             Dim outputPath As String = System.IO.Path.Combine(workingDirectory, "portalframe01.gwb")
             If gsa.SaveAs(outputPath) <> 0 Then
                 Throw New InvalidOperationException("Failed to save model: " & outputPath)

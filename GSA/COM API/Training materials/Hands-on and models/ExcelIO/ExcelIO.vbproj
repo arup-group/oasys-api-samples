@@ -68,8 +68,8 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="..\TrainingFiles.vb">
-      <Link>TrainingFiles.vb</Link>
+    <Compile Include="..\Shared\TrainingFileHelpers.vb">
+      <Link>TrainingFileHelpers.vb</Link>
     </Compile>
     <Compile Include="Module1.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />

@@ -59,6 +59,10 @@
 '-------------------------------
 
 ' GwaCommand
+       Dim ret As Integer
+       Dim gwaRecord As String
+       Dim elRef As Integer
+
         ' element 1
         elRef = 1 ' could be HIGHEST + 1 too
         gwaRecord = "EL," & elRef & ",,NO_RGB,BEAM,1,1," & n1 & "," & n2
@@ -116,7 +120,10 @@
 'End Function
 '------------------------------
 ' lists
-        ret = gsa.EntitiesInList("XY1", GsaEntity.NODE, ents)
+        Dim ret As Integer = gsa.EntitiesInList("XY1", GsaEntity.NODE, ents)
+        If ret <> 0 Then
+            Throw New InvalidOperationException("EntitiesInList failed for XY1: " & ret)
+        End If
 
 '------------------------
 ' output

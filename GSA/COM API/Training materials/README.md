@@ -13,6 +13,7 @@ The final hands-on session is to size a truss for axial forces. This exercise br
 The GSA exercises reference the GSA 10.3 COM interop assembly at
 `C:\Program Files\Oasys\GSA 10.3\Interop.Gsa_10_3.dll`. Install and register
 GSA 10.3, or update the project references if it is installed elsewhere.
+The GSA COM training projects build for x64 in both Debug and Release.
 Projects that use bundled models copy them from `Hands-on and models\models`
 to their build output. Each run creates a separate directory under
 `%TEMP%\GSA-API-Training`, prints its location, and works on copies of the

@@ -44,9 +44,12 @@ Module Module1
                 Exit Sub
             End If
 
-            Dim ents() As Integer ' array to store node numbers in the list
+            Dim ents() As Integer = Nothing ' array to store node numbers in the list
 
             ret = gsa.EntitiesInList("XY1", GsaEntity.NODE, ents)
+            If ret <> 0 OrElse ents Is Nothing Then
+                Throw New InvalidOperationException("EntitiesInList failed for XY1: " & ret)
+            End If
 
             ' loop over the contents of the list
             For Each ent In ents
