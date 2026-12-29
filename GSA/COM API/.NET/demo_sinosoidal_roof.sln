@@ -11,6 +11,8 @@ Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "DotNetHelpers", "GsaComHelp
 EndProject
 Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "ConsoleApplication2", "Views\ConsoleApplication2\ConsoleApplication2.vbproj", "{C697E022-627B-4C2F-B3B0-44B47CE0E2E0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SoilProfiles", "SoilProfiles\SoilProfiles.csproj", "{F1B54925-0535-4A74-890C-CA8B551AC069}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -33,6 +35,10 @@ Global
 		{C697E022-627B-4C2F-B3B0-44B47CE0E2E0}.Debug|x64.Build.0 = Debug|x64
 		{C697E022-627B-4C2F-B3B0-44B47CE0E2E0}.Release|x64.ActiveCfg = Release|x64
 		{C697E022-627B-4C2F-B3B0-44B47CE0E2E0}.Release|x64.Build.0 = Release|x64
+		{F1B54925-0535-4A74-890C-CA8B551AC069}.Debug|x64.ActiveCfg = Debug|x64
+		{F1B54925-0535-4A74-890C-CA8B551AC069}.Debug|x64.Build.0 = Debug|x64
+		{F1B54925-0535-4A74-890C-CA8B551AC069}.Release|x64.ActiveCfg = Release|x64
+		{F1B54925-0535-4A74-890C-CA8B551AC069}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
