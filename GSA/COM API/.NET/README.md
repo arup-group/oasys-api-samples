@@ -13,3 +13,9 @@ This example demonstrate new COM functions which directly work on data object :
 
 ## Views
 Demonstrates COM functions to programmatically create new graphic views on the fly.
+
+## SoilProfiles
+Reads `raft_example.gwb` using a path relative to the executable. Run the x64
+project in Visual Studio without arguments, or provide a different model path
+as a command-line argument. Close other GSA instances before running; the
+sample opens a temporary copy and requires the GSA-10496 soil output fix.
